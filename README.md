@@ -2,32 +2,33 @@
 
 Sistema interactivo físico basado en voz desarrollado para la **Entrega 2 de Diseño de Interfaces (Universidad Adolfo Ibáñez - UAI)**.
 
-🌐 **Sitio Web / Panel Principal:** [Faro Morse Interactivo](https://zainaahui.github.io/Entrega2-Faro-de-alertas-en-codigo-morse/)
+🌐 **Web Oficial / Panel Principal:** [zainaahui.github.io/Entrega2-Faro-de-alertas-en-codigo-morse](https://zainaahui.github.io/Entrega2-Faro-de-alertas-en-codigo-morse/)
 
 ---
 
 ## Descripción del Proyecto
 
-El **Faro de Alertas en Código Morse** es un prototipo físico-digital que captura comandos o mensajes mediante reconocimiento de voz desde una interfaz web y los transmite vía comunicación serial a una placa **Arduino Uno**, traduciendo el texto recibido a señales luminosas en código Morse mediante una tira LED NeoPixel.
+El **Faro de Alertas en Código Morse** es un prototipo físico-digital interactivo que captura mensajes por voz desde una interfaz web y los envía mediante comunicación serial a una placa **Arduino Uno**, traduciendo el texto recibido a señales luminosas en código Morse a través de una tira de 8 LEDs NeoPixel en tono ámbar.
 
 ---
 
 ## Panel de Control e Interfaz
 
-Desde el panel web se puede acceder al controlador principal de voz y a la interfaz interactiva del faro para gestionar la comunicación serial con el Arduino y monitorear el estado del sistema:
+Desde el panel principal de la web puedes interactuar con el sistema completo:
 
-* **Controlador de Voz (Interfaz Oficial):** Disponible en el [Panel Principal](https://zainaahui.github.io/Entrega2-Faro-de-alertas-en-codigo-morse/) (`index.html`).
-* **Comunicación:** Puerto Serial a `9600 baudios` (terminación de línea `\n`, máximo `32` caracteres por mensaje).
+* **Abrir Controlador de Voz (Interfaz Oficial):** Interfaz web que captura la voz, la convierte a texto y gestiona la comunicación serial con el Arduino.
+* **Ver Estado del Sistema:** Monitoreo visual de conexión y transmisión hacia el microcontrolador.
+* **Comunicación Serial:** `9600 baudios`, lectura delimitada por salto de línea (`\n`) con un máximo de `32` caracteres por mensaje.
 
 ---
 
 ## Hardware y Conexiones
 
 * **Microcontrolador:** Arduino Uno
-* **Actuador luminoso:** Tira de 8 LEDs RGB direccionables (WS2812 / NeoPixel)
-* **Color de emisión:** Ámbar (`0xFFB400`, brillo configurado a `80/255`)
+* **Actuador Luminoso:** Tira de 8 LEDs RGB direccionables (WS2812 / NeoPixel)
+* **Color de Emisión:** Ámbar (`0xFFB400`, brillo configurado a `80/255`)
 
-### Diagrama de Pines
+### Diagrama de Conexión
 
 | Pin Tira LED (WS2812) | Pin Arduino Uno |
 | :--- | :--- |
@@ -40,8 +41,8 @@ Desde el panel web se puede acceder al controlador principal de voz y a la inter
 ## Firmware de Arduino (`faro.ino`)
 
 ### Requisitos
-* IDE de Arduino
-* Librería **`Adafruit_NeoPixel`** instalada desde el Gestor de Librerías.
+1. **Arduino IDE**
+2. Librería **`Adafruit_NeoPixel`** instalada desde el Gestor de Librerías.
 
 ### Código Fuente
 
